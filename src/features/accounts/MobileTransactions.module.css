@@ -1,0 +1,67 @@
+/* The phone's transaction list and editor sheet (see MobileTransactions.tsx). */
+.list { position: relative; margin: 0 var(--s-2) var(--s-2); }
+.day, .item { position: absolute; top: 0; left: 0; right: 0; }
+.day {
+  display: flex; align-items: end; justify-content: space-between; gap: var(--s-3); padding: 0 var(--s-2) 6px;
+  font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--ink-3); font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--line);
+}
+.item { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; border-radius: var(--r-md); }
+.item:active { background: var(--wash); }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px var(--s-3); align-content: center; height: 100%; padding: 0 var(--s-2) 0 2px; text-align: left; border-radius: var(--r-md); }
+.payee { font-weight: var(--weight-semi); font-size: var(--text-md); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.payee svg { vertical-align: -3px; margin-right: 6px; color: var(--ink-3); }
+.none { color: var(--ink-3); font-weight: var(--weight-medium); }
+.amount { font-weight: var(--weight-strong); font-size: var(--text-md); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.positive { color: var(--green); }
+.sub { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; min-width: 0; font-size: var(--text-xs); color: var(--ink-2); white-space: nowrap; }
+.account { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; color: var(--ink-3); font-weight: var(--weight-semi); }
+.notes { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.chip {
+  flex: none; max-width: 55%; overflow: hidden; text-overflow: ellipsis; padding: 2px 9px; border-radius: var(--r-pill); font-weight: var(--weight-semi); line-height: 1.4;
+  background: color-mix(in oklab, var(--g, var(--ink-3)) 13%, var(--surface)); color: color-mix(in oklab, var(--g, var(--ink-3)) 55%, var(--ink));
+}
+.todo { --g: var(--amber); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--amber) 40%, transparent); background: transparent; }
+
+/* cleared: the same round tick as the desktop table, inside a full-size touch target */
+.clr { position: relative; justify-self: center; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: transparent; box-shadow: inset 0 0 0 2px var(--ink-alpha-20); transition: background var(--d-base), box-shadow var(--d-base), transform 0.45s var(--spring); }
+.clr::after { content: ''; position: absolute; inset: -9px; }
+.clr svg { stroke-width: 3; }
+.clr:active { transform: scale(0.8); }
+.clr[aria-pressed='true'] { color: var(--on-color); background: var(--green); box-shadow: none; }
+.locked { color: var(--green); box-shadow: none; background: color-mix(in oklab, var(--green) 14%, var(--surface)); }
+.locked svg { stroke-width: 2.2; }
+
+.loading { display: grid; gap: var(--s-4); padding: var(--s-5) var(--s-4); }
+.more { padding: var(--s-4); text-align: center; color: var(--ink-3); font-size: var(--text-sm); }
+
+/* ---- editor ---- */
+.editor { display: grid; gap: var(--s-4); }
+.amountBox { --tone: var(--ink); display: grid; gap: var(--s-2); padding: var(--s-3); border-radius: var(--r-lg); background: var(--wash); transition: background var(--d-base); }
+.amountBox[data-sign='in'] { --tone: var(--green); background: color-mix(in oklab, var(--green) 9%, var(--surface)); }
+.signs { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: var(--r-pill); background: var(--ink-alpha-08); }
+.signs button { height: 38px; border-radius: var(--r-pill); font-weight: var(--weight-semi); color: var(--ink-2); transition: background var(--d-base), color var(--d-base), transform var(--d-press) var(--spring); }
+.signs button:active { transform: scale(0.95); }
+.signs button[aria-pressed='true'] { background: var(--surface); color: var(--tone); box-shadow: var(--shadow-knob); font-weight: var(--weight-bold); }
+.amountInput {
+  width: 100%; height: 64px; padding: 0 var(--s-2); border: 0; outline: none; background: none; text-align: right; color: var(--tone);
+  font: var(--weight-heavy) 40px/1 var(--round) !important; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; border-radius: var(--r-md);
+}
+.amountInput:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.amountInput::placeholder { color: var(--ink-3); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.fixed { color: var(--ink-3); font-size: var(--text-sm); }
+.split { display: grid; gap: var(--s-2); margin: 0; padding: var(--s-3); border: 0; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 5%, var(--surface)); box-shadow: inset 0 0 0 1px var(--line); }
+.split legend { float: left; width: 100%; padding: 0; font-size: var(--text-sm); font-weight: var(--weight-semi); color: var(--ink-2); }
+.line { clear: both; display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: var(--s-2); align-items: center; padding-top: var(--s-2); }
+.line + .line { border-top: 1px solid var(--line); margin-top: var(--s-1); }
+.line > :first-child { grid-column: 1; }
+.line > button { grid-area: 1 / 2; justify-self: end; }
+.lineAmount { height: var(--control-h); width: 100%; padding: 0 10px; border-radius: var(--r-sm); border: 1px solid var(--ink-alpha-14); background: var(--surface); outline: none; text-align: right; font-variant-numeric: tabular-nums; font-weight: var(--weight-semi); }
+.lineAmount:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+.splitFoot { display: flex; align-items: center; gap: var(--s-3); padding-top: var(--s-1); font-size: var(--text-sm); }
+.left { margin-left: auto; font-weight: var(--weight-bold); color: var(--red); font-variant-numeric: tabular-nums; }
+.ok { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: var(--ink-3); }
+.error { font-size: var(--text-sm); font-weight: var(--weight-semi); color: var(--red); }
+.actions { display: flex; align-items: center; gap: var(--s-2); }
+.actions > button[type='submit'] { flex: 1; height: 48px; }
+.meta { text-align: center; font-size: var(--text-xs); color: var(--ink-3); }

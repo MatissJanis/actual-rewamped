@@ -1,0 +1,26 @@
+.field { display: flex; align-items: center; gap: var(--s-6); min-height: 64px; padding: 12px 0; border-top: 1px solid var(--line); }
+.fieldText { flex: 1; min-width: 150px; }
+.fieldText b { display: block; font-weight: var(--weight-semi); font-size: var(--text-md); }
+.fieldText span { display: block; color: var(--ink-2); font-size: var(--text-sm); max-width: 52ch; }
+.controls { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--s-2); min-width: 0; }
+.number { width: 76px; }
+.narrow button { min-width: 92px; }
+.joiner { color: var(--ink-2); font-size: var(--text-base); }
+.patterns { display: grid; justify-items: end; gap: var(--s-2); }
+.pattern { display: flex; align-items: center; gap: var(--s-2); animation: drop 0.4s var(--spring-soft); }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
+.builder { container-type: inline-size; min-width: 0; }
+.builder:first-child > .field:first-child { border-top: 0; }
+@container (max-width: 520px) {
+  .field { flex-direction: column; align-items: stretch; gap: var(--s-2); min-height: 0; }
+  .controls, .dates { justify-content: flex-start; }
+  .patterns { justify-items: start; }
+}
+.dates { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; font-variant-numeric: tabular-nums; }
+.dates li { padding: 4px 10px; border-radius: var(--r-pill); font-size: var(--text-sm); font-weight: var(--weight-semi); color: color-mix(in oklab, var(--accent) 78%, var(--ink)); background: var(--accent-wash); }
+@media (prefers-reduced-motion: reduce) {
+  .pattern { animation: none; }
+}
+@media (max-width: 1240px) {
+  .field { gap: var(--s-4); }
+}

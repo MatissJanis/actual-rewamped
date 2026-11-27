@@ -1,0 +1,2 @@
+.skeleton { display: block; border-radius: var(--r-xs); background: var(--wash); animation: pulse 1.2s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: 0.45; } }

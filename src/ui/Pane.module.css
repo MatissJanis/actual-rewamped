@@ -1,0 +1,11 @@
+.pane { border-radius: var(--r-xl); background: var(--surface); box-shadow: var(--ring), var(--shadow); overflow: clip; }
+.main { view-transition-name: pane; }
+/* Safari spends over half a second drawing this pane's rounded clip into its transition snapshot when the pane holds the budget
+   rows (one 550-630ms frame, measured in Safari 27; square corners: 57ms). While a transition runs the pane is only seen through
+   ::view-transition-group(pane), which clips to the same rounded shape (base.css), so its own corners can go for that long. */
+:global(:root:active-view-transition) .main { border-radius: 0; }
+.padded { padding: var(--s-5) 28px var(--s-6); }
+@media (max-width: 700px) {
+  .pane { border-radius: var(--r-lg); }
+  .padded { padding: var(--s-4) var(--s-4) var(--s-5); }
+}

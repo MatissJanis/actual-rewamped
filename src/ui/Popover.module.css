@@ -1,0 +1,22 @@
+/* Shared by Popover, Menu and Select: one floating surface. */
+.popover {
+  --surface: var(--surface-pop); --wash: var(--wash-pop); --line: var(--line-pop); border-radius: var(--r-md); background: var(--surface); box-shadow: 0 0 0 1px var(--line), var(--shadow-pop); min-width: 180px; max-width: 420px;
+  transform-origin: var(--trigger-anchor-point, top); transition: transform var(--d-press) var(--spring), opacity var(--d-fast);
+}
+.popover[data-entering], .popover[data-exiting] { opacity: 0; transform: scale(0.94) translateY(-4px); }
+.popover[data-exiting] { transition: transform var(--d-fast) ease-in, opacity var(--d-fast); }
+.popover[data-placement='top'][data-entering], .popover[data-placement='top'][data-exiting] { transform: scale(0.94) translateY(4px); }
+.body { padding: var(--s-4); outline: none; }
+/* phones: menus, popovers, selects and calendars are bottom sheets. Pickers you type in (ComboBox) stay by their field, above the keyboard.
+   The !important rules beat the position react-aria writes inline. */
+@media (max-width: 700px) {
+  .popover:not([data-trigger='ComboBox']) {
+    position: fixed !important; inset: auto 0 0 0 !important; width: 100%; min-width: 0; max-width: none; max-height: min(84dvh, 680px) !important; overflow-y: auto; overscroll-behavior: contain;
+    padding: var(--s-2) var(--s-1) calc(var(--s-2) + env(safe-area-inset-bottom, 0px)); border-radius: var(--r-xl) var(--r-xl) 0 0;
+    box-shadow: 0 0 0 100vmax var(--scrim), var(--shadow-pop); transition: transform var(--d-press) var(--ease-out);
+  }
+  .popover:not([data-trigger='ComboBox'])::before { content: ''; display: block; width: 36px; height: 5px; margin: 2px auto var(--s-2); border-radius: var(--r-pill); background: var(--ink-alpha-14); }
+  .popover:not([data-trigger='ComboBox'])[data-entering], .popover:not([data-trigger='ComboBox'])[data-exiting] { opacity: 1; transform: translateY(100%); }
+  /* panels sized for a desktop popover fill the sheet */
+  .body > * { width: 100% !important; max-width: none !important; }
+}

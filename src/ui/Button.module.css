@@ -1,0 +1,40 @@
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none;
+  border-radius: var(--r-pill); font-weight: var(--weight-semi); white-space: nowrap; outline-offset: 2px;
+  transition: transform var(--d-press) var(--spring), filter var(--d-base), background var(--d-base), color var(--d-base), box-shadow var(--d-base);
+}
+.md { height: var(--control-h); min-width: var(--control-h); padding: 0 14px; }
+.sm { height: 28px; min-width: 28px; padding: 0 11px; font-size: var(--text-xs); font-weight: var(--weight-bold); }
+.iconOnly { padding: 0; }
+.button[data-pressed] { transform: scale(0.94); }
+.button[data-disabled] { opacity: 0.45; cursor: default; }
+.button[data-pending] { cursor: progress; }
+
+.accent { height: var(--control-h-lg); padding: 0 18px; font-weight: var(--weight-strong); color: var(--on-accent); background: var(--accent); box-shadow: var(--shadow-accent); }
+.accent.sm { height: 28px; padding: 0 12px; }
+.accent.iconOnly { padding: 0; min-width: var(--control-h-lg); }
+.accent[data-hovered] { filter: brightness(1.1); transform: translateY(-1px); }
+.accent[data-pressed] { transform: scale(0.95); }
+
+.ghost { background: var(--surface); color: var(--ink-2); box-shadow: var(--ring); }
+.ghost[data-hovered], .ghost[aria-expanded='true'] { background: var(--accent-wash); color: var(--accent); }
+.ghost[data-pressed] { transform: scale(0.9); }
+
+.quiet { color: var(--ink-2); }
+.quiet[data-hovered], .quiet[aria-expanded='true'] { background: var(--wash); color: var(--ink); }
+
+.danger { color: var(--on-accent); background: var(--red); font-weight: var(--weight-bold); }
+.danger[data-hovered] { filter: brightness(1.12); transform: translateY(-1px); }
+
+.onColor { background: var(--on-color); color: color-mix(in oklab, var(--c1, var(--accent)) 80%, var(--shade)); font-weight: var(--weight-bold); text-shadow: none; }
+.onColor[data-hovered] { transform: translateY(-1px) scale(1.03); }
+.onColor[data-focus-visible] { outline-color: var(--on-color); }
+
+.spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+/* touch: small buttons keep their look but answer to a 44px target */
+@media (pointer: coarse) {
+  .sm, .md.iconOnly { position: relative; }
+  .sm::after, .md.iconOnly::after { content: ''; position: absolute; inset: -8px; }
+  .md.iconOnly::after { inset: -4px; }
+}

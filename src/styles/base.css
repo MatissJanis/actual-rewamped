@@ -1,0 +1,83 @@
+/* Global reset, canvas, and the view-transition choreography. Everything else is a CSS Module. */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+/* The section colour glides on the canvas (and the nav indicator) only. Gliding --accent itself re-styled every element on
+   the page each frame, because all of them inherit it; --canvas-accent is not inherited, so only these two boxes follow it. */
+body, body::before { --canvas-accent: var(--accent); transition: --canvas-accent var(--d-move) var(--ease-out); }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh; min-width: 340px;
+  font: var(--text-base)/1.45 var(--sans); color: var(--ink);
+  background: color-mix(in oklab, var(--canvas-accent) 5%, var(--canvas));
+  -webkit-font-smoothing: antialiased;
+}
+/* the section colour glows in from the corner */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(1100px 560px at 92% -14%, color-mix(in oklab, var(--canvas-accent) var(--glow), transparent), transparent 70%);
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, dl, dd, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+::selection { background: color-mix(in oklab, var(--accent) 26%, transparent); }
+
+/* ---------- privacy mode: <html data-privacy> blurs anything marked data-money (or .money); hover or focus reveals it ---------- */
+:root[data-privacy] :is([data-money], .money) { filter: blur(0.42em); transition: filter var(--d-base); }
+:root[data-privacy] :is([data-money], .money):is(:hover, :focus, :focus-within) { filter: none; }
+
+/* ---------- view transitions: panes and the hero morph, chrome stays live ----------
+   Names used by the kit: title (PageHeader text), hero (PageHeader hero slot), pane (<Pane main>),
+   month (a mega title that slides by direction). <html data-dir> is nav | next | prev | theme. */
+/* the transition's layer sits over the whole page; without this nothing under it can be clicked until the motion ends */
+::view-transition { pointer-events: none; }
+::view-transition-group(*) { animation-duration: var(--d-screen); animation-timing-function: var(--spring-soft); }
+::view-transition-old(root) { display: none; }
+::view-transition-new(root) { animation: none; }
+/* a theme switch (theme.ts) is the browser's own cross-fade of the whole page, chrome included */
+html[data-dir='theme']::view-transition-old(root) { display: revert; animation: revert; }
+html[data-dir='theme']::view-transition-new(root) { animation: revert; }
+::view-transition-group(pane), ::view-transition-group(hero) { border-radius: var(--r-xl); overflow: clip; }
+::view-transition-group(pane) { background: var(--surface); box-shadow: var(--ring), var(--shadow); }
+/* snapshots keep their natural size and get clipped by the morphing group, so nothing stretches */
+::view-transition-old(pane), ::view-transition-new(pane), ::view-transition-old(hero), ::view-transition-new(hero),
+::view-transition-old(title), ::view-transition-new(title) { height: 100%; object-fit: none; object-position: top left; }
+::view-transition-new(hero):only-child, ::view-transition-new(pane):only-child { animation: vt-pane-in var(--d-screen) var(--spring-soft) both; }
+::view-transition-old(hero):only-child, ::view-transition-old(pane):only-child { animation: vt-pane-out 0.1s ease-in both; }
+@keyframes vt-pane-in { from { opacity: 0; transform: translateY(28px) scale(0.96); } }
+@keyframes vt-pane-out { to { opacity: 0; transform: scale(0.97); } }
+html[data-dir='nav']::view-transition-old(title), ::view-transition-old(month):only-child { animation: 0.1s ease-in both vt-title-out; }
+html[data-dir='nav']::view-transition-new(title), ::view-transition-new(month):only-child { animation: var(--d-screen) var(--spring-soft) both vt-title-in; }
+@keyframes vt-title-out { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes vt-title-in { from { opacity: 0; transform: translateY(22px); } }
+html[data-dir='next']::view-transition-old(month) { animation: 0.12s var(--ease-out) both vt-slide-out-l; }
+html[data-dir='next']::view-transition-new(month) { animation: var(--d-screen) var(--spring-soft) both vt-slide-in-r; }
+html[data-dir='prev']::view-transition-old(month) { animation: 0.12s var(--ease-out) both vt-slide-out-r; }
+html[data-dir='prev']::view-transition-new(month) { animation: var(--d-screen) var(--spring-soft) both vt-slide-in-l; }
+@keyframes vt-slide-out-l { to { opacity: 0; transform: translateX(-60px); } }
+@keyframes vt-slide-out-r { to { opacity: 0; transform: translateX(60px); } }
+@keyframes vt-slide-in-r { from { opacity: 0; transform: translateX(70px); } }
+@keyframes vt-slide-in-l { from { opacity: 0; transform: translateX(-70px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important;
+    transition-duration: 0.01ms !important; transition-delay: 0s !important;
+  }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 700px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { overflow-x: clip; overscroll-behavior-y: none; }
+  /* iOS zooms the page into any field whose text is under 16px */
+  input, textarea, select { font-size: 16px !important; }
+  /* privacy mode has no hover to reveal with: a press does it */
+  :root[data-privacy] :is([data-money], .money):active { filter: none; }
+}
+@media (pointer: coarse) {
+  button, a, [role='button'] { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+}

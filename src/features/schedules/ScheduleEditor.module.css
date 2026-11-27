@@ -1,0 +1,45 @@
+.skeletons { display: grid; gap: var(--s-4); padding: var(--s-4) 0; }
+.grow { flex: 1; }
+.fit { min-width: 0; }
+.textLink { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: var(--r-sm); font-weight: var(--weight-semi); color: var(--accent); transition: background var(--d-fast); }
+.textLink:hover { background: var(--accent-wash); }
+
+/* ---- form: label on the left, controls on the right, hairlines between ---- */
+.section + .section { margin-top: var(--s-6); }
+.heading { font: var(--weight-heavy) var(--text-xl)/1 var(--display); letter-spacing: -0.028em; margin: var(--s-2) 0 10px; }
+.wide { width: 320px; }
+.joiner { color: var(--ink-2); font-size: var(--text-base); }
+.heading + div { border-top: 0; }
+.money { width: 124px; height: var(--control-h); box-shadow: inset 0 0 0 1px var(--ink-alpha-14); background: var(--surface); }
+.footer { display: flex; align-items: center; gap: var(--s-2); margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+
+/* ---- hero card: the dates this schedule will land on ---- */
+.cardKicker { font-weight: var(--weight-bold); font-size: var(--text-lg); letter-spacing: -0.01em; }
+.cardSmall { font-size: var(--text-sm); font-weight: var(--weight-semi); font-variant-numeric: tabular-nums; }
+.cardDates { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-variant-numeric: tabular-nums; }
+.cardDates li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); font-size: var(--text-base); font-weight: var(--weight-semi); opacity: 0.86; }
+.cardDates li span { font-size: var(--text-sm); font-weight: var(--weight-medium); }
+.cardDates li:first-child { opacity: 1; margin-bottom: 2px; }
+.cardDates li:first-child b { font: var(--weight-heavy) var(--text-2xl)/1 var(--round); letter-spacing: -0.02em; }
+
+/* ---- transactions pane ---- */
+.txHead { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-4) 28px var(--s-1); }
+.txHead .heading { margin: 0; }
+.segments { display: inline-flex; padding: 3px; border-radius: var(--r-pill); background: var(--wash); }
+.segments button { height: 30px; padding: 0 14px; border-radius: var(--r-pill); font-size: var(--text-sm); font-weight: var(--weight-semi); color: var(--ink-2); transition: color var(--d-fast), background var(--d-base), box-shadow var(--d-base); }
+.segments button[aria-pressed='true'] { color: var(--ink); background: var(--surface); box-shadow: var(--ring), 0 2px 6px -3px var(--ink-alpha-20); }
+.tabular { font-variant-numeric: tabular-nums; }
+.strong { font-weight: var(--weight-strong); }
+.income { color: var(--green); }
+.rowAction { text-align: right; overflow: visible; }
+.more { padding: var(--s-3) var(--s-4); color: var(--ink-3); font-size: var(--text-sm); }
+.txHead + .skeletons { padding: var(--s-4) 28px var(--s-6); }
+
+/* ---- find schedules dialog ---- */
+.lead { color: var(--ink-2); max-width: 64ch; margin: 0 0 var(--s-3); }
+.inset { padding: 0; max-height: min(52vh, 480px); overflow: auto; }
+.tick { overflow: visible; display: flex; }
+
+@media (max-width: 1240px) {
+  .wide { width: 260px; }
+}

@@ -1,0 +1,2 @@
+.body { color: var(--ink-2); font-size: var(--text-md); max-width: 46ch; }
+.confirm { height: var(--control-h-lg); padding: 0 18px; }

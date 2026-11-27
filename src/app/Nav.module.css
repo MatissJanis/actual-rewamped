@@ -1,0 +1,32 @@
+.pill {
+  position: fixed; z-index: var(--z-nav); top: 16px; left: 50%; translate: -50% 0; isolation: isolate;
+  display: grid; grid-auto-flow: column; grid-auto-columns: var(--tab-w); padding: 5px; border-radius: var(--r-pill);
+  background: var(--surface); box-shadow: var(--ring), var(--shadow);
+}
+.tab {
+  height: var(--control-h-lg); border-radius: var(--r-pill); display: flex; align-items: center; justify-content: center; gap: 7px;
+  font-weight: var(--weight-semi); color: var(--ink-2); transition: color var(--d-base), transform var(--d-press) var(--spring);
+}
+.tab:hover { color: var(--ink); }
+.tab:active, .tab[data-pressed] { transform: scale(0.93); }
+.tab[aria-current] { color: var(--on-accent); }
+.tab[aria-current]:focus-visible { outline-offset: 3px; }
+.chevron { margin: 0 -4px 0 -3px; opacity: 0.7; transition: transform var(--d-press) var(--spring); }
+.tab[aria-expanded='true'] .chevron { transform: rotate(180deg); }
+.indicator {
+  position: absolute; z-index: -1; top: 5px; left: 5px; width: var(--tab-w); height: var(--control-h-lg); border-radius: var(--r-pill);
+  background: var(--accent); box-shadow: 0 8px 16px -8px var(--accent);
+  translate: calc(var(--i, 0) * var(--tab-w)) 0; transition: translate var(--d-move) var(--spring-soft), background-color var(--d-move) var(--ease-out), box-shadow var(--d-move) var(--ease-out);
+}
+@media (max-width: 1000px) {
+  .tab { gap: 5px; font-size: var(--text-sm); }
+  .tab > svg:first-child { width: 16px; height: 16px; }
+}
+/* phones: the same pill, parked above the bottom edge as the tab bar */
+@media (max-width: 700px) {
+  .pill { top: auto; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); left: var(--shell-pad); translate: none; box-shadow: var(--ring), var(--shadow-pop); }
+  .tab { height: calc(var(--nav-h) - 10px); flex-direction: column; gap: 3px; font-size: var(--text-2xs); font-weight: var(--weight-bold); letter-spacing: 0.01em; }
+  .tab > svg:first-child { width: 21px; height: 21px; }
+  .chevron { display: none; }
+  .indicator { height: calc(var(--nav-h) - 10px); }
+}

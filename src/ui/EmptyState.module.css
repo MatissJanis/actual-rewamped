@@ -1,0 +1,5 @@
+.empty { padding: var(--s-12) 28px 52px; display: grid; justify-items: center; text-align: center; color: var(--ink-2); }
+.tile { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: var(--s-4); border-radius: var(--r-md); color: var(--accent); background: var(--accent-wash); rotate: -6deg; }
+.title { font: var(--weight-heavy) 24px/1.2 var(--display); letter-spacing: -0.03em; color: var(--ink); margin-bottom: 6px; }
+.text { max-width: 46ch; }
+.action { margin-top: var(--s-5); }

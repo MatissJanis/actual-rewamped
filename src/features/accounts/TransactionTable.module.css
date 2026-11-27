@@ -1,0 +1,120 @@
+.table { padding-top: 0; }
+/* The header sticks just under the floating nav pill. Its cover hides the rows that scroll on above it, so the pane reads as
+   running up behind the pill; the toolbar sits above the cover while it is still on screen. */
+.table { --table-sticky-top: calc(var(--bar-h) - 4px); --c-date: 104px; --c-account: 90px; --c-payee: 120px; --c-notes: 90px; --c-category: 110px; --c-amount: 118px; --c-side: 100px; --c-balance: 112px; }
+.table > [role='row']:first-child::before { content: ''; position: absolute; left: -12px; right: -12px; bottom: 100%; height: var(--bar-h); background: var(--surface); }
+.select { opacity: 0.45; transition: opacity var(--d-fast); }
+.row:hover .select, .row[aria-selected] .select, .select:focus-within { opacity: 1; }
+.check { display: grid; place-items: center; overflow: visible; }
+.headIcon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: inherit; transition: color var(--d-fast), background var(--d-fast); }
+.headIcon:hover { color: var(--ink); background: var(--wash); }
+
+.list { position: relative; }
+.row { gap: 0 var(--s-4); }
+.cell { position: relative; display: flex; align-items: center; min-width: 0; height: 100%; }
+.fixed { overflow: hidden; }
+.numeric { justify-content: flex-end; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* what a cell shows until you click or press Enter on it: text that lines up with its header, with a hit area a little wider */
+.value {
+  flex: 1; min-width: 0; height: 34px; line-height: 34px; margin: 0 -8px; padding: 0 8px; border-radius: var(--r-sm);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: text; transition: background var(--d-fast), box-shadow var(--d-fast);
+}
+.value.numeric { text-align: right; }
+.value:hover { background: var(--surface); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--accent) 45%, transparent); }
+.value:focus-visible { outline: none; background: var(--surface); box-shadow: inset 0 0 0 2px var(--accent); }
+.editor { flex: 1; min-width: 0; margin: 0 -8px; animation: pop 0.3s var(--spring); }
+@keyframes pop { from { transform: scale(0.96); } }
+.input {
+  width: 100%; height: 34px; padding: 0 8px; border: 0; border-radius: var(--r-sm); outline: none; background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--accent), 0 8px 18px -10px var(--accent);
+}
+.input::placeholder { color: var(--ink-3); }
+.input.numeric { font-weight: var(--weight-strong); }
+
+.muted { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.placeholder { color: var(--ink-3); }
+.payee { font-weight: var(--weight-semi); }
+.payee svg { vertical-align: -3px; margin-right: 6px; }
+.notes { color: var(--ink-2); }
+.amount { font-weight: var(--weight-strong); }
+.positive { color: var(--green); }
+.zero { color: var(--ink-3); font-weight: var(--weight-medium); }
+.balance { color: var(--ink-2); font-size: var(--text-base); }
+.negative { color: var(--red); }
+
+.chip, .tag {
+  display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; padding: 3px 10px; border-radius: var(--r-pill);
+  font-size: var(--text-xs); font-weight: var(--weight-semi); line-height: 1.4;
+  background: color-mix(in oklab, var(--g, var(--ink-3)) 13%, var(--surface)); color: color-mix(in oklab, var(--g, var(--ink-3)) 55%, var(--ink));
+}
+.todo { --g: var(--amber); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--amber) 40%, transparent); background: transparent; }
+.tag { --g: var(--accent); color: color-mix(in oklab, var(--g) var(--tag-ink), var(--ink)); padding: 2px 8px; margin: 0 1px; cursor: pointer; transition: transform var(--d-press) var(--spring), background var(--d-fast); }
+.tag:hover { transform: scale(1.06); background: color-mix(in oklab, var(--g) 24%, var(--surface)); }
+
+.jump { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-left: 8px; border-radius: 50%; color: var(--ink-3); opacity: 0; transition: opacity var(--d-fast), color var(--d-fast), background var(--d-fast); }
+.row:hover .jump, .jump:focus-visible { opacity: 1; }
+.jump:hover { color: var(--accent); background: var(--accent-wash); }
+
+/* cleared: a round tick, as on the approved accounts screen; reconciled wears a lock */
+.clr { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: transparent; box-shadow: inset 0 0 0 2px var(--ink-alpha-20); transition: background var(--d-base), box-shadow var(--d-base), transform 0.45s var(--spring); }
+.clr svg { stroke-width: 3; }
+.clr:hover { transform: scale(1.15); }
+.clr:active { transform: scale(0.85); }
+.clr[aria-pressed='true'] { color: var(--on-accent); background: var(--green); box-shadow: none; }
+.locked { color: var(--green); box-shadow: none; background: color-mix(in oklab, var(--green) 14%, var(--surface)); }
+.locked svg { stroke-width: 2.2; }
+.remove { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-3); transition: color var(--d-fast), background var(--d-fast); }
+.remove:hover { color: var(--red); background: color-mix(in oklab, var(--red) 10%, var(--surface)); }
+
+/* a split: the parent, its lines and the footer read as one block */
+.parent, .child, .foot { background: color-mix(in oklab, var(--accent) 4%, var(--surface)); }
+.parent { border-radius: var(--r-md) var(--r-md) 0 0; }
+.child { border-radius: 0; }
+.indent { padding-left: 18px; }
+.indent::before { content: ''; position: absolute; left: 2px; top: 50%; width: 8px; height: 2px; border-radius: 1px; background: var(--ink-alpha-20); }
+.foot {
+  display: flex; align-items: center; gap: var(--s-3); height: var(--row-h); padding: 0 var(--s-4) 0 calc(var(--s-4) + 30px + var(--s-4) + 104px + var(--s-4));
+  border-radius: 0 0 var(--r-md) var(--r-md); font-size: var(--text-sm);
+}
+.left { font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; color: var(--red); }
+.hint { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-3); font-size: var(--text-sm); }
+
+/* the new-transaction row */
+.draft { margin: var(--s-2) 0; border-radius: var(--r-md); background: var(--accent-wash); animation: draft-in 0.5s var(--spring-soft); }
+@keyframes draft-in { from { opacity: 0; transform: translateY(-10px); } }
+.inDraft, .inDraft:hover { background: transparent; }
+.draftActions { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-1) var(--s-4) var(--s-3) calc(var(--s-4) + 30px + var(--s-4)); }
+.draftError { font-size: var(--text-sm); font-weight: var(--weight-semi); color: var(--red); }
+
+.loading { display: grid; gap: var(--s-4); padding: var(--s-6) var(--s-4); }
+.more { padding: var(--s-4); text-align: center; color: var(--ink-3); font-size: var(--text-sm); }
+
+@media (max-width: 1240px) {
+  /* every optional column switched on still has to fit beside the accounts panel */
+  .table { --c-date: 92px; --c-account: 70px; --c-payee: 80px; --c-notes: 40px; --c-category: 80px; --c-amount: 104px; --c-side: 84px; --c-balance: 96px; }
+  .table [role='row'] { gap: 0 var(--s-2); }
+  .foot { padding-left: calc(var(--s-3) + 30px + var(--s-3) + 104px + var(--s-3)); padding-right: var(--s-3); }
+  .draftActions { padding-left: calc(var(--s-3) + 30px + var(--s-3)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editor, .draft { animation: none; }
+}
+
+/* scheduled transactions that have not happened yet */
+.upcoming { color: var(--ink-2); }
+.upcoming .payee { font-weight: var(--weight-medium); }
+.clip { display: block; line-height: var(--row-h); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip svg { vertical-align: -1.5px; }
+a.chip { --g: var(--accent); transition: background var(--d-fast); }
+a.chip:hover { background: color-mix(in oklab, var(--g) 24%, var(--surface)); }
+a.chip.due { --g: var(--amber); }
+a.chip.missed { --g: var(--red); }
+
+/* split fold toggle, and a transaction still being saved */
+.fold { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; transition: background var(--d-fast); }
+.fold:hover { background: color-mix(in oklab, var(--ink-3) 24%, var(--surface)); }
+.unbalanced { --g: var(--red); }
+.folded { border-radius: var(--r-md); }
+.saving { opacity: 0.6; }
+@media (hover: none) { .jump, .select { opacity: 1; } }

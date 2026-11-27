@@ -1,0 +1,49 @@
+.form { display: grid; grid-template-columns: 104px minmax(150px, 1fr); gap: var(--s-2); align-items: end; }
+.form > button { grid-column: 1 / -1; justify-self: end; }
+.amount input { text-align: right; font-variant-numeric: tabular-nums; transition: filter var(--d-base); }
+/* privacy mode: the suggested amount stays blurred until the field is used (same recipe as [data-money] in base.css) */
+:global(:root[data-privacy]) .amount input:not(:hover, :focus) { filter: blur(0.42em); }
+.amount:only-of-type:nth-last-child(2) { grid-column: 1 / -1; }
+.target { min-width: 0; }
+
+.panel { display: grid; gap: var(--s-3); width: 300px; }
+.title { font: var(--weight-heavy) var(--text-lg)/1.2 var(--display); letter-spacing: -0.02em; }
+.line { display: flex; justify-content: space-between; gap: var(--s-4); color: var(--ink-2); font-size: var(--text-base); font-variant-numeric: tabular-nums; }
+.strong { color: var(--ink); font-weight: var(--weight-strong); font-size: var(--text-md); }
+.hint { font-size: var(--text-sm); color: var(--ink-3); margin: -4px 0 0; }
+.rule { height: 1px; background: var(--line); border: 0; margin: 0; }
+
+.note { color: var(--ink-3); }
+.hasNote { color: var(--accent); background: var(--accent-wash); }
+.noteBody { display: grid; gap: var(--s-3); width: 340px; }
+.noteHead { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.md { max-height: 300px; overflow-y: auto; font-size: var(--text-base); line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+.md > * { margin: 0 0 var(--s-2); }
+.md > :last-child { margin-bottom: 0; }
+.md h3, .md h4 { font: var(--weight-heavy) var(--text-md)/1.3 var(--display); letter-spacing: -0.01em; }
+.md ul, .md ol { padding-left: 1.3em; }
+.md ul { list-style: disc; }
+.md ol { list-style: decimal; }
+.md code { padding: 1px 5px; border-radius: var(--r-xs); background: var(--wash); font-size: 0.92em; }
+.md a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.textarea {
+  min-height: 132px; resize: vertical; padding: 10px; border-radius: var(--r-sm); border: 1px solid var(--ink-alpha-14); background: var(--surface);
+  font: inherit; line-height: 1.45; outline: none; transition: border-color var(--d-fast), box-shadow var(--d-fast);
+}
+.textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+.actions { display: flex; justify-content: flex-end; gap: var(--s-2); }
+
+.caret { width: 22px; min-width: 22px; height: 22px; color: var(--ink-3); }
+.balance { height: 34px; padding: 0; background: none; }
+.balance[data-hovered], .balance[aria-expanded='true'] { background: none; }
+.pill {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: var(--r-pill); color: var(--ink);
+  font-weight: var(--weight-strong); font-size: var(--text-md); font-variant-numeric: tabular-nums; transition: background var(--d-fast), box-shadow var(--d-fast);
+}
+.balance[data-hovered] .pill, .balance[aria-expanded='true'] .pill { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, currentColor 40%, transparent); }
+.negative { color: var(--on-accent); background: var(--red); }
+.compact { padding: 2px 7px; gap: 3px; font-size: var(--text-sm); }
+.zero { color: var(--ink-3); font-weight: var(--weight-medium); }
+.met { color: var(--green); }
+.short { color: var(--amber); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }

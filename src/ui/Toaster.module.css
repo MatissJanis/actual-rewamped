@@ -1,0 +1,14 @@
+.region { position: fixed; left: 0; right: 0; bottom: 28px; z-index: var(--z-toast); display: grid; justify-items: center; gap: var(--s-2); pointer-events: none; }
+.toast {
+  display: flex; align-items: center; gap: 10px; max-width: min(560px, 90vw); padding: 12px 20px; border-radius: var(--r-pill);
+  font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; background: var(--ink); color: var(--canvas);
+  box-shadow: var(--shadow-toast); animation: rise 0.7s var(--spring) both;
+}
+.error { padding-left: 12px; }
+.badge { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--red); color: var(--on-accent); flex: none; }
+.badge svg { stroke-width: 2.8; }
+@keyframes rise { from { opacity: 0; transform: translateY(60px); } }
+@media (max-width: 700px) {
+  .region { bottom: calc(var(--nav-space) + var(--s-2)); padding: 0 var(--shell-pad); }
+  .toast { padding: 12px 18px; border-radius: var(--r-lg); }
+}

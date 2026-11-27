@@ -1,0 +1,10 @@
+.overlay { position: fixed; inset: 0; z-index: var(--z-overlay); display: grid; place-items: center; background: var(--scrim); pointer-events: none; animation: fade var(--d-base) var(--ease-out); }
+.card {
+  display: grid; justify-items: center; gap: var(--s-2); padding: var(--s-12) var(--s-12); border-radius: var(--r-xl); background: var(--surface); color: var(--accent);
+  box-shadow: var(--shadow-pop), 0 0 0 3px var(--accent); animation: pop var(--d-press) var(--spring);
+}
+.card b { font: var(--weight-heavy) var(--text-xl)/1.1 var(--display); letter-spacing: -0.028em; color: var(--ink); }
+.card span { color: var(--ink-2); font-size: var(--text-sm); }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.9); } }
+@media (prefers-reduced-motion: reduce) { .overlay, .card { animation: none; } }

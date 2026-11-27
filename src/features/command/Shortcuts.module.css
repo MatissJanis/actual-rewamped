@@ -1,0 +1,8 @@
+.columns { columns: 2; column-gap: var(--s-8); margin-top: var(--s-5); }
+.section { break-inside: avoid; margin-bottom: var(--s-5); color: var(--ink-2); }
+.heading { margin-bottom: var(--s-1); font: var(--weight-heavy) var(--text-md)/1.2 var(--display); letter-spacing: -0.01em; }
+.rows { margin: 0; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 34px; padding: 4px 0; color: var(--ink); box-shadow: 0 -1px 0 var(--line); }
+.row dd { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; flex: none; max-width: 55%; }
+.none, .note { color: var(--ink-3); font-size: var(--text-sm); }
+.none { column-span: all; padding: var(--s-6) 0; text-align: center; }

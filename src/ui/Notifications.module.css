@@ -1,0 +1,18 @@
+.region { position: fixed; z-index: var(--z-toast); top: calc(var(--bar-h) - 8px); right: var(--shell-pad); width: 380px; max-width: calc(100vw - 2 * var(--shell-pad)); display: grid; gap: var(--s-2); pointer-events: none; }
+.notice {
+  --tone: var(--accent);
+  pointer-events: auto; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-3); align-items: start; padding: 14px 10px 14px 14px;
+  --surface: var(--surface-pop); --wash: var(--wash-pop); --line: var(--line-pop); border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line), var(--shadow-pop); animation: in 0.6s var(--spring-soft) both;
+}
+.warning { --tone: var(--amber); }
+.error { --tone: var(--red); }
+.badge { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tone); color: var(--on-accent); }
+.badge svg { stroke-width: 2.6; }
+.text { padding-top: 3px; }
+.text b { display: block; font-weight: var(--weight-bold); font-size: var(--text-md); letter-spacing: -0.01em; }
+.text p { margin-top: 2px; color: var(--ink-2); font-size: var(--text-sm); }
+.actions { display: flex; gap: var(--s-2); margin-top: 10px; }
+@keyframes in { from { opacity: 0; transform: translateX(40px) scale(0.96); } }
+@media (max-width: 700px) {
+  .region { top: calc(env(safe-area-inset-top, 0px) + var(--s-2)); left: var(--shell-pad); width: auto; }
+}

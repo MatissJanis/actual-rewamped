@@ -1,0 +1,19 @@
+.select { display: grid; gap: 6px; min-width: 0; }
+.label { font-size: var(--text-sm); font-weight: var(--weight-semi); color: var(--ink-2); }
+.trigger {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); height: var(--control-h); min-width: 140px; padding: 0 10px 0 12px;
+  border-radius: var(--r-sm); border: 1px solid var(--ink-alpha-14); background: var(--surface); font-weight: var(--weight-semi); outline: none;
+  transition: border-color var(--d-fast), box-shadow var(--d-fast);
+}
+.trigger svg { color: var(--ink-3); }
+.trigger[data-hovered] { border-color: var(--ink-alpha-20); }
+.trigger[data-focus-visible], .trigger[aria-expanded='true'] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+.trigger[data-disabled] { opacity: 0.5; cursor: default; }
+.value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.value[data-placeholder] { color: var(--ink-3); font-weight: 400; }
+.popover { min-width: var(--trigger-width); }
+.tick { visibility: hidden; }
+.option[data-selected] .tick { visibility: visible; color: var(--accent); transform: none; }
+@media (max-width: 700px) {
+  .trigger { min-width: 0; }
+}

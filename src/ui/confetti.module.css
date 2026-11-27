@@ -1,0 +1,3 @@
+.layer { position: fixed; inset: 0; pointer-events: none; z-index: var(--z-fx); overflow: hidden; }
+.bit, .coin { position: absolute; width: 18px; height: 12px; border-radius: 3px; }
+.coin { width: 12px; height: 12px; border-radius: 50%; }

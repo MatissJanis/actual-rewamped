@@ -1,0 +1,3 @@
+.text { color: var(--ink-2); max-width: 60ch; }
+.list { margin: var(--s-3) 0 0; padding-left: 18px; list-style: disc; color: var(--ink-2); display: grid; gap: 6px; }
+.field { display: grid; gap: var(--s-2); margin-top: var(--s-4); }

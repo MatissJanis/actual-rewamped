@@ -1,0 +1,41 @@
+.combo { display: grid; gap: 6px; min-width: 0; }
+.label { font-size: var(--text-sm); font-weight: var(--weight-semi); color: var(--ink-2); }
+.control { position: relative; display: flex; align-items: center; min-width: 0; }
+.input {
+  height: var(--control-h); width: 100%; min-width: 0; padding: 0 30px 0 10px; border-radius: var(--r-sm); border: 1px solid var(--ink-alpha-14);
+  background: var(--surface); outline: none; text-overflow: ellipsis; transition: border-color var(--d-fast), box-shadow var(--d-fast), background var(--d-fast);
+}
+.input::placeholder { color: var(--ink-3); }
+.input[data-focused] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+.input[data-disabled] { opacity: 0.5; }
+.toggle, .clear { position: absolute; right: 4px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: var(--r-xs); color: var(--ink-3); transition: color var(--d-fast), background var(--d-fast); }
+.toggle[data-hovered], .clear:hover { color: var(--ink); background: var(--wash); }
+.clear { right: 28px; }
+.combo:has(.clear) .input { padding-right: 56px; }
+
+/* dense table cell: looks like text until you reach for it */
+.cell .input { height: 34px; border-color: transparent; background: transparent; padding-left: 8px; }
+.cell .toggle, .cell .clear { opacity: 0; }
+.cell .control:hover .input:not([data-focused]) { background: var(--surface); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--accent) 45%, transparent); }
+.cell .input[data-focused] { background: var(--surface); border-color: transparent; box-shadow: inset 0 0 0 2px var(--accent), 0 8px 18px -10px var(--accent); }
+.cell .control:hover .toggle, .cell .control:focus-within .toggle, .cell .control:hover .clear, .cell .control:focus-within .clear { opacity: 1; }
+
+.popover { min-width: max(var(--trigger-width), 220px); max-width: 360px; }
+.list { max-height: min(340px, 50vh); }
+.option, .create { height: 32px; }
+.dim { color: var(--ink-3); }
+.create { color: var(--accent); }
+.create svg { color: var(--accent); }
+.none { padding: 10px; color: var(--ink-3); }
+.heading { outline: none; }
+.heading:not(:first-child) { margin-top: 4px; }
+@media (pointer: coarse) {
+  .option, .create { height: 44px; }
+  .toggle, .clear { width: 32px; height: 32px; }
+  .clear { right: 36px; }
+  .cell .toggle, .cell .clear { opacity: 1; }
+}
+@media (max-width: 700px) {
+  .popover { max-width: calc(100vw - 2 * var(--shell-pad)); }
+  .list { max-height: min(260px, 40dvh); }
+}

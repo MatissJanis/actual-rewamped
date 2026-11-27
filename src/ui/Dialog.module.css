@@ -1,0 +1,19 @@
+.overlay { position: fixed; inset: 0; z-index: var(--z-overlay); display: grid; place-items: center; padding: var(--s-6); background: var(--scrim); transition: opacity var(--d-base); }
+.overlay[data-entering], .overlay[data-exiting] { opacity: 0; }
+.modal { --surface: var(--surface-pop); --wash: var(--wash-pop); --line: var(--line-pop); width: 100%; border-radius: var(--r-xl); background: var(--surface); box-shadow: 0 0 0 1px var(--line), var(--shadow-pop); transition: transform var(--d-press) var(--spring); }
+.modal[data-entering] { transform: translateY(24px) scale(0.95); }
+.modal[data-exiting] { transform: scale(0.97); transition: transform var(--d-fast) ease-in; }
+.dialog { padding: var(--s-5) var(--s-6) var(--s-6); outline: none; max-height: calc(100vh - 2 * var(--s-6)); overflow: auto; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin: 0 -8px var(--s-3) 0; }
+.title { font: var(--weight-heavy) var(--text-xl)/1.1 var(--display); letter-spacing: -0.028em; }
+.actions { display: flex; justify-content: flex-end; align-items: center; gap: var(--s-2); margin-top: var(--s-6); }
+/* phones: a sheet that rises from the bottom and stays above the on-screen keyboard (react-aria supplies the visual viewport height) */
+@media (max-width: 700px) {
+  .overlay { inset: 0 0 auto 0; height: var(--visual-viewport-height, 100dvh); place-items: end center; padding: 0; }
+  .modal { max-width: none !important; border-radius: var(--r-xl) var(--r-xl) 0 0; transition: transform var(--d-press) var(--ease-out); }
+  .modal[data-entering], .modal[data-exiting] { transform: translateY(100%); }
+  .dialog { max-height: calc(var(--visual-viewport-height, 100dvh) - var(--s-6) - env(safe-area-inset-top, 0px)); padding: var(--s-4) var(--s-4) calc(var(--s-5) + env(safe-area-inset-bottom, 0px)); overscroll-behavior: contain; }
+  .head { position: sticky; top: calc(-1 * var(--s-4)); z-index: 2; margin: calc(-1 * var(--s-4)) -8px var(--s-2) 0; padding: var(--s-4) 0 var(--s-2); background: var(--surface); }
+  .actions { margin-top: var(--s-5); }
+  .actions > * { flex: 1; height: var(--control-h-lg); }
+}

@@ -1,0 +1,2 @@
+/* Shared by the rules, payees and tags lists: the table header parks just under the floating nav pill (the shared Table covers the rows above it). */
+.sticky { --table-sticky-top: calc(var(--bar-h) - 6px); }

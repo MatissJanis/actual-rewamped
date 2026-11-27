@@ -1,0 +1,18 @@
+.body { display: grid; gap: var(--s-3); justify-items: start; max-height: min(62vh, 640px); overflow-y: auto; padding: 2px; }
+.intro { color: var(--ink-2); font-size: var(--text-base); margin: 0; max-width: 62ch; }
+.kept { color: var(--ink-3); font-size: var(--text-base); margin: 0; align-self: center; }
+.rule { justify-self: stretch; display: grid; gap: var(--s-3); padding: var(--s-3) var(--s-4) var(--s-4); border-radius: var(--r-md); background: var(--wash); animation: pop 0.35s var(--spring); }
+@keyframes pop { from { transform: scale(0.97); opacity: 0; } }
+.ruleHead { display: flex; align-items: center; gap: var(--s-3); }
+.kind { width: 270px; }
+.preview { margin-left: auto; font-size: var(--text-sm); font-weight: var(--weight-semi); color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ruleHead > button:last-child { margin-left: 0; }
+.preview + button { margin-left: 0; }
+.ruleHead > .kind + button { margin-left: auto; }
+.fields { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-3); }
+.fields > label { height: var(--control-h); }
+.num { width: 84px; }
+.amount { width: 124px; }
+.num input, .amount input { text-align: right; font-variant-numeric: tabular-nums; }
+.total { margin-right: auto; color: var(--ink-2); font-size: var(--text-base); font-variant-numeric: tabular-nums; }
+.total b { color: var(--ink); }

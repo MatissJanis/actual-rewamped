@@ -1,0 +1,10 @@
+.cell {
+  width: 100%; height: 34px; padding: 0 10px; border-radius: var(--r-sm); text-align: right;
+  font-variant-numeric: tabular-nums; font-weight: var(--weight-semi); font-size: var(--text-md);
+}
+.button { cursor: text; transition: background var(--d-fast), box-shadow var(--d-fast); }
+.button:hover:not(:disabled) { background: var(--surface); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--accent) 45%, transparent); }
+.button:disabled { cursor: default; }
+.zero { color: var(--ink-3); font-weight: var(--weight-medium); }
+.input { border: 0; background: var(--surface); box-shadow: inset 0 0 0 2px var(--accent), 0 8px 18px -10px var(--accent); outline: none; animation: pop 0.35s var(--spring); }
+@keyframes pop { from { transform: scale(0.92); } }
