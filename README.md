@@ -1,5 +1,8 @@
 # Actual, reimagined
 
+> [!WARNING]
+> **This is an exploration, not a product.** It was built with [Claude](https://claude.com/claude-code) as an experiment in what a redesigned Actual could look like. There is no intention to make it production ready, maintain it, or support it. Do not rely on it for your real budget; use the official [Actual Budget](https://actualbudget.org) app.
+
 An alternative web client for [Actual Budget](https://actualbudget.org) with a new design. It runs the real Actual engine in your browser through [`@actual-app/api`](https://www.npmjs.com/package/@actual-app/api), so there is no backend of its own: your budget lives in the browser, and can optionally sync with an Actual sync server.
 
 **[Try it live: actual-rewamped.netlify.app](https://actual-rewamped.netlify.app)** (pick "Try the demo budget" to look around with sample data)
@@ -22,7 +25,7 @@ The goal is feature parity with the official Actual client:
 
 ## Status
 
-This is an experiment, not a replacement for the official app yet.
+This is an experiment and will stay one; see the warning at the top.
 
 - Everything that talks to a sync server (sign-in, sync, encryption, multi-user, bank sync) has only been tested against mocks, never a real server.
 - Tested mainly in Chrome. Safari has had light testing; Firefox and real phones have had none.
