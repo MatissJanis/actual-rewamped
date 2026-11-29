@@ -2,7 +2,9 @@
 
 An alternative web client for [Actual Budget](https://actualbudget.org) with a new design. It runs the real Actual engine in your browser through [`@actual-app/api`](https://www.npmjs.com/package/@actual-app/api), so there is no backend of its own: your budget lives in the browser, and can optionally sync with an Actual sync server.
 
-![The Budget screen with the demo budget](docs/screenshot.png)
+**[Try it live: actual-rewamped.netlify.app](https://actual-rewamped.netlify.app)** (pick "Try the demo budget" to look around with sample data)
+
+[![The Budget screen with the demo budget](docs/screenshot.png)](https://actual-rewamped.netlify.app)
 
 ## What it does
 

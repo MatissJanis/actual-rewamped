@@ -3,6 +3,8 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "homepage": "https://actual-rewamped.netlify.app",
+  "repository": "github:MatissJanis/actual-rewamped",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
